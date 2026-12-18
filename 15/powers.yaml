@@ -3914,7 +3914,6 @@ links:
                                   - title: expression
                                     aliases: [string]
                                     link: expression
-                                unspec: true
                             modifier:
                                 desc: Applied to the current value. With from set, only its operation is used and the incoming value is the source slot.
                                 link: attribute_modifier
