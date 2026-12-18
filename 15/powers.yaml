@@ -10960,8 +10960,7 @@ links:
                         render_elytra:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/elytra_flight/
                             desc: Determines whether an Elytra should render on the player’s back while this power is active.
-                            type: boolean
-                            required: true
+                            enum: [false,true]
                         texture_location:
                             desc: If specified, this will be the texture used by the Elytra granted by this power.
                             link: meta_texture
