@@ -4487,7 +4487,8 @@ links:
                                 type: string
                                 ext: true
                             command_hit_offset:
-                                desc: How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
+                                desc: |
+                                    How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
                                 or:
                                   - type: number
                                     default: 0
@@ -4641,7 +4642,8 @@ links:
                                 type: string
                                 ext: true
                             command_hit_offset:
-                                desc: How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
+                                desc: |
+                                    How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
                                 or:
                                   - type: number
                                     default: 0
@@ -7246,7 +7248,8 @@ links:
                                 type: string
                                 ext: true
                             command_hit_offset:
-                                desc: How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
+                                desc: |
+                                    How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
                                 or:
                                   - type: number
                                     default: 0
@@ -7847,7 +7850,8 @@ links:
                         string-origins:teleport:
                             landing_condition:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/teleport/
-                                desc: The teleport only happens when the entity would pass this condition at the destination. It is tested as though the entity were already standing there, so everything that depends on where the entity is gets read at the destination: the fluid around it (apoli:fluid_height, apoli:submerged_in), the block under it (apoli:on_block), the blocks it overlaps and the sky above it. Skipped when the destination is in another dimension.
+                                desc: |
+                                    The teleport only happens when the entity would pass this condition at the destination. It is tested as though the entity were already standing there, so everything that depends on where the entity is gets read at the destination: the fluid around it (apoli:fluid_height, apoli:submerged_in), the block under it (apoli:on_block), the blocks it overlaps and the sky above it. Skipped when the destination is in another dimension.
                                 link: entity_condition
                             landing_block_condition:
                                 desc: The teleport only happens when the block below the destination passes this condition.
@@ -15945,7 +15949,7 @@ links:
             easing:
                 desc: The curve used for the fade in and out, and the default curve for any keyframe that does not name its own.
                 link: easing
-                                unspec: true
+                unspec: true
     nbt:
         href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/nbt
         desc: A String or Object that defines a named binary tag (NBT) for storing arbitrary data. See the doc for more information.
@@ -16665,7 +16669,8 @@ links:
                 type: string
                 ext: true
             command_hit_offset:
-                desc: How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
+                desc: |
+                    How far in blocks to move the command_at_hit position back out of what was hit: along the block face for a block, or back along the ray for an entity.
                 or:
                   - type: number
                     default: 0
@@ -17280,7 +17285,8 @@ links:
                             desc: "What to draw. May contain $(player), $(slider), $(slider:id), $(text_box:id) or $(expression)."
                             link: text_component
                             required: true
-                        color: |
+                        color:
+                            desc: |
                                 The color of the text. A hex string such as "#FFD700", or "#FFFFFF80" with alpha last. The other spellings particle colors take work too.
                             link: meta_color
                             default: "#FFFFFF"
@@ -17375,9 +17381,9 @@ links:
                             desc: "The least height of the element. The lines are centered in it, and it grows when there are more lines than fit."
                             unspec: true
                             or:
-                                - type: integer
-                                  default: 0
-                                - title: expression
+                              - type: integer
+                                default: 0
+                              - title: expression
                                 aliases: [string]
                                 link: expression
                         gui_scale_lock:
