@@ -11493,6 +11493,7 @@ links:
                             link: game_event
                         events:
                             desc: If set, the power only listens for these game events.
+                            type: list
                             vals:
                                 link: game_event
                         event_tag:
