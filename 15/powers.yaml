@@ -4346,7 +4346,8 @@ links:
                                     Which hand the punch is thrown with. With "off_hand" the attack uses the offhand item's damage, attribute modifiers and enchantments, and the offhand item takes any durability cost. The actor's hands are exactly as they were afterwards.
                                 enum: [main_hand, off_hand]
                             stack:
-                                desc: Punches with this item instead of whatever is in the actor's hand. The item is only held for the attack: its attribute modifiers and enchantments count, the actor's real inventory is untouched, and the item takes no durability damage from the swap itself.
+                                desc: |
+                                    Punches with this item instead of whatever is in the actor's hand. The item is only held for the attack: its attribute modifiers and enchantments count, the actor's real inventory is untouched, and the item takes no durability damage from the swap itself.
                                 link: item_stack
                             damage_type:
                                 desc: |
