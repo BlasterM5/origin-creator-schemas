@@ -18243,6 +18243,8 @@ links:
         link: identifier
     meta_gamemode:
         enum: ['survival', 'creative', 'adventure', 'spectator']
+    meta_heightmap:
+        enum: ['world_surface','motion_blocking','motion_blocking_no_leaves','ocean_floor']
     meta_hollow_thickness:
         desc: How thick the shell is, in blocks. Ignored by the solid shapes.
         or:
