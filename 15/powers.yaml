@@ -9808,7 +9808,7 @@ links:
                             default: true
                         bientity:
                             desc: "Whether the bi-entity action apoli:add_velocity does nothing when the holder is its target. Default true."
-                            typ: boolean
+                            type: boolean
                             default: true
                     string-origins:instant_respawn: {}
                     string-origins:prevent_spawn_point:
