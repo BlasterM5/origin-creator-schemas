@@ -8219,7 +8219,7 @@ links:
                                 default: true
                             direction:
                                 desc: "The block face to click. Without it, the click lands on the action's hit position when it has one, such as the point an apoli:raycast hit, on the face nearest that point. Otherwise it uses the face toward the actor's eyes, or up when there is no actor."
-                                link: facing
+                                link: block_facing
                                 unspec: true
                         string-origins:play_sound:
                             sound:
