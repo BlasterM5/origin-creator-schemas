@@ -204,6 +204,16 @@ props:
         href: https://0vergrown.github.io/Handbook/docs/datapack/origins/layers/#capping-a-whole-layer
         type: integer
         default: 0
+    custom_gui:
+        desc: A custom look for the origin screen. Either a theme (a folder of textures, e.g. "my_pack:textures/gui/origin_theme") or the textures set one by one.
+        or:
+          - title: theme
+            aliases: [string]
+            link: identifier
+          - title: custom
+            aliases: [object]
+            id: origins
+            link: custom_gui_element
 links:
     identifier:
         type: string

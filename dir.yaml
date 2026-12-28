@@ -1,10 +1,6 @@
-$: 203
+$: 206
 15:
   - meta
-  - enums
-  - enum_blocks
-  - enum_sound_event
-  - enum_textures
   - powers
   - global_powers
   - origins
