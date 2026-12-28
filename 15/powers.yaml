@@ -539,7 +539,7 @@ links:
           - origins:stored_value
           - origins:swapped
 
-          - $Accessories|Curios|Trinkets
+          - $Accessories | Curios | Trinkets
           - origins:accessory_equipped_count
           - origins:accessory_slot_count
           - origins:equipped_accessory
@@ -2155,7 +2155,7 @@ links:
           - origins:send_condition
           - origins:smeltable
 
-          - $Accessories|Curios|Trinkets
+          - $Accessories | Curios | Trinkets
           - origins:accessory
 
           - $Exposure
@@ -4891,7 +4891,7 @@ links:
           - origins:suppress_power
           - origins:unsuppress_power
 
-          - $Accessories|Curios|Trinkets
+          - $Accessories | Curios | Trinkets
           - origins:modify_accessory
 
           - $Exposure
@@ -8905,7 +8905,7 @@ links:
           - birdsong:action_on_speech
           - birdsong:modify_speaking_range
 
-          - $Accessories|Curios|Trinkets
+          - $Accessories | Curios | Trinkets
           - origins:action_on_accessory_change
           - origins:modify_accessory_slots
           - origins:prevent_accessory_equip
