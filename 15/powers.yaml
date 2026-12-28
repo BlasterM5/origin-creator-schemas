@@ -10402,7 +10402,6 @@ links:
                             href: https://0vergrown.github.io/Handbook/docs/compat/exposure/action_on_picture/
                             desc: "Only entities that pass this get bientity_action."
                             link: bientity_condition
-                            link: block_action
                         selfie:
                             desc: "true only counts selfies and false only other pictures. Without it, both count."
                             enum: [true, false]
@@ -10419,6 +10418,7 @@ links:
                             link: entity_action
                         block_action:
                             desc: "Runs on the block the camera pointed at, when there was one within 100 blocks."
+                            link: block_action
                     string-origins:action_when_pictured:
                         bientity_condition:
                             href: https://0vergrown.github.io/Handbook/docs/compat/exposure/action_when_pictured/
