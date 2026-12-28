@@ -74,8 +74,6 @@ links:
           - $Origins Conditions
           - origins:impact
 
-          - $Addons
-
           - $Exposure
           - origins:pictured
     bientity_condition:
@@ -541,8 +539,6 @@ links:
           - origins:stored_value
           - origins:swapped
 
-          - $Addons
-
           - $Accessories|Curios|Trinkets
           - origins:accessory_equipped_count
           - origins:accessory_slot_count
@@ -555,9 +551,7 @@ links:
           - birdsong:voice_speaking
           - birdsong:voice_whispering
 
-          - $Guns
-          - $Vic's Point Blank
-          - $Timeless and Classics Zero
+          - $Guns | Point Blank | TACZ
           - origins:aiming
           - origins:reloading_gun
 
@@ -2161,24 +2155,22 @@ links:
           - origins:send_condition
           - origins:smeltable
 
-          - $Addons
-
           - $Accessories|Curios|Trinkets
           - origins:accessory
 
-          - $Spell Engine (mod)
-          - origins:has_spell
-
-          - $Point Blank (mod)
-          - origins:gun
-          - origins:gun_ammo
-
-          - $Exposure (mod)
+          - $Exposure
           - origins:picture
           - $DEPRECATED
           - origins:block
           - origins:holder
           - origins:trinket
+
+          - $Guns | Point Blank | TACZ
+          - origins:gun
+          - origins:gun_ammo
+
+          - $Spell Engine
+          - origins:has_spell
     item_condition:
         unspec: none
         or:
@@ -3145,11 +3137,7 @@ links:
           - origins:source
           - origins:type
 
-          - $Addons
-
-          - $Guns
-          - $Vic's Point Blank
-          - $Timeless and Classics Zero
+          - $Guns | Point Blank | TACZ
           - origins:gun
 
           - $Spell Engine
@@ -3550,8 +3538,6 @@ links:
           - origins:transfer_origin
           - origins:store_power
           - origins:modify_resource
-
-          - $Addons
 
           - $Spell Engine
           - origins:cast_spell
@@ -4905,8 +4891,6 @@ links:
           - origins:suppress_power
           - origins:unsuppress_power
 
-          - $Addon Actions
-
           - $Accessories|Curios|Trinkets
           - origins:modify_accessory
 
@@ -4915,9 +4899,7 @@ links:
           - origins:take_picture
           - origins:teleport_to_picture
 
-          - $Guns
-          - $Vic's Point Blank
-          - $Timeless and Classics Zero
+          - $Guns | Point Blank | TACZ
           - origins:refill_ammo
 
           - $Hardcore Revival
@@ -7901,14 +7883,10 @@ links:
           - origins:remove_enchantment
           - origins:store_data
 
-          - $Addon Actions
-
           - $Exposure
           - origins:update_picture
 
-          - $Guns
-          - $Vic's Point Blank
-          - $Timeless and Classics Zero
+          - $Guns | Point Blank | TACZ
           - origins:refill_ammo
 
           - $DEPRECATED
@@ -8921,8 +8899,6 @@ links:
           - origins:prevent_sprinting
           - origins:prevent_use
 
-          - $Addon Types
-
           - $Birdsong
           - birdsong:action_on_reply
           - birdsong:action_on_speak
@@ -8944,9 +8920,7 @@ links:
           - origins:action_when_pictured
           - origins:prevent_picture
 
-          - $Guns
-          - $Vic's Point Blank
-          - $Timeless and Classics Zero
+          - $Guns | Point Blank | TACZ
           - origins:action_on_gun_block_hit
           - origins:action_on_gun_fire
           - origins:action_on_gun_hit
