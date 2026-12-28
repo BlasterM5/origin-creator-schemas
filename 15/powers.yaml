@@ -17090,15 +17090,32 @@ links:
                     desc: Whether members can damage each other.
                     link: boolean_optional
     text_component:
-        type: object
-        props:
-            text:
-                desc: The text of this segment (full vanilla text component supported).
-                id: item_modifiers
-                link: jsontxt
-            condition:
-                desc: The segment only shows while this condition passes (tested on the displaying player, server side).
-                link: entity_condition
+        or:
+          - type: string
+          - title: array
+            aliases: [list,multiple]
+            type: list
+            vals:
+                or:
+                  - type: string
+                  - type: object
+                    props:
+                        text:
+                            desc: The text of this segment (full vanilla text component supported).
+                            id: item_modifiers
+                            link: jsontxt
+                        condition:
+                            desc: The segment only shows while this condition passes (tested on the displaying player, server side).
+                            link: entity_condition
+          - type: object
+            props:
+                text:
+                    desc: The text of this segment (full vanilla text component supported).
+                    id: item_modifiers
+                    link: jsontxt
+                condition:
+                    desc: The segment only shows while this condition passes (tested on the displaying player, server side).
+                    link: entity_condition
     use_trigger:
         desc: |
             Defines when the action is executed.
