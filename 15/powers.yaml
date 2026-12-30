@@ -145,20 +145,10 @@ links:
                                 unspec: true
                             radius:
                                 desc: "Thickens the ray into a beam. It takes a number or expression for every axis, or { \"x\": .., \"y\": .., \"z\": .. } with a number or expression in each. The target passes when its hitbox, grown by this much, crosses the ray. Default 0.\n"
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             cone_angle:
                                 desc: "Turns the ray into a cone. The target passes when any part of its hitbox is within this many degrees of the aim direction and within distance, or when the aim line passes through it. It takes the place of radius."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                         string-origins:impact:
                             subject:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/origins/impact_bientity/
@@ -723,10 +713,7 @@ links:
                             compare_to:
                                 desc: "The number the value is compared with."
                                 required: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                         string-origins:text_box:
                             gui:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/text_box/
@@ -13821,39 +13808,19 @@ links:
                         s:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_fog/
                             desc: Fog start distance in blocks — how far you can see before fog begins.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         v:
                             desc: Fog end distance in blocks — where fog becomes fully opaque.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         r:
                             desc: Red channel of the fog colour, 0–1.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         g:
                             desc: Green channel of the fog colour, 0–1.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         b:
                             desc: Blue channel of the fog colour, 0–1.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         fade_in:
                             desc: Seconds to ease into this power’s fog when it starts applying.
                             or:
@@ -15026,11 +14993,7 @@ links:
             position:
                 desc: Which slot of resource to read, when it names a table apoli:resource. Ignored without resource. index and slot are accepted as aliases.
                 aliases: [index,slot]
-                unspec: true
-                or:
-                  - type: integer
-                  - title: expression
-                    link: expression
+                link: expression_or_integer
             value:
                 desc: The modifier value. Also accepts the alias amount. When an Expression, evaluated each time the modifier is applied.
                 aliases: [amount]
@@ -15075,11 +15038,7 @@ links:
             position:
                 desc: Which slot of resource to read, when it names a table apoli:resource. Ignored without resource. index and slot are accepted as aliases.
                 aliases: [index,slot]
-                unspec: true
-                or:
-                  - type: integer
-                  - title: expression
-                    link: expression
+                link: expression_or_integer
             value:
                 desc: The modifier value. Also accepts the alias amount. When an Expression, evaluated each time the modifier is applied.
                 aliases: [amount]
@@ -15108,11 +15067,7 @@ links:
             position:
                 desc: Which slot of resource to read, when it names a table apoli:resource. Ignored without resource. index and slot are accepted as aliases.
                 aliases: [index,slot]
-                unspec: true
-                or:
-                  - type: integer
-                  - title: expression
-                    link: expression
+                link: expression_or_integer
             value:
                 desc: The modifier value. Also accepts the alias amount. When an Expression, evaluated each time the modifier is applied.
                 aliases: [amount]
@@ -15502,23 +15457,13 @@ links:
         type: object
         props:
             x:
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             y:
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+
+                link: expression_or_number
             z:
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+
+                link: expression_or_number
     fabric_load_conditions:
         desc: Checks if namespaces or mods are loaded, and loads this power if true.
         type: object
@@ -15665,11 +15610,7 @@ links:
                 unspec: true
             max:
                 desc: The value at which the bar reads full, overriding whatever the power itself would use. Required to draw a bar for a resource that has no max of its own (see below).
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             fallback:
                 desc: What to draw when sprite_location isn't in any loaded resource pack. See Fallback textures.
                 href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/hud-render/#fallback-textures
@@ -16808,11 +16749,7 @@ links:
             distance:
                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/raycast
                 desc: "The maximum range for both blocks and entities. Without it, the ray reaches as far as the entity can (see the notes in the link). Defaults to the entity’s effective reach."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             block:
                 desc: "Whether the ray can hit blocks."
                 type: boolean
@@ -16851,35 +16788,17 @@ links:
                     link: expression
             entity_distance:
                 desc: "The maximum range for entities only. It overrides distance for entities, and with neither set the entity's entity reach is used."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             block_distance:
                 desc: "The maximum range for blocks only. It overrides distance for blocks, and with neither set the entity's block reach is used."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             radius:
                 desc: "Thickens the ray into a beam for entity hits. It takes a number or expression for every axis, or a vector { \"x\": .., \"y\": .., \"z\": .. } with a number or expression in each, for width, height and depth. Entities within this half-size of the ray line are hit. Blocks still use the centre line.\n"
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
-                  - title: vector
-                    link: expression_vector
+                link: expression_or_number_or_vector
             cone_angle:
                 desc: "Turns entity hits into a cone attack that hits every entity with any part of its hitbox within this many degrees of the ray direction, out to the entity range, including one the centre line passes through. It takes the place of radius for entities, and blocks still follow the centre line."
-                unspec: true
                 gap: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             bientity_condition:
                 desc: "Only entities that pass this count as hits, with the source as the actor and the candidate as the target."
                 link: bientity_condition
@@ -18591,25 +18510,13 @@ links:
                 unspec: true
             x:
                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             y:
                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             z:
                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             dimension:
                 desc: "Takes the picture in this dimension."
                 link: dimension
@@ -18623,18 +18530,10 @@ links:
                 link: space
             pitch:
                 desc: "The camera's up and down angle."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             yaw:
                 desc: "The camera's left and right angle."
-                unspec: true
-                or:
-                  - type: number
-                  - title: expression
-                    link: expression
+                link: expression_or_number
             facing_entity:
                 desc: "Turns the camera to face the view entity."
                 type: boolean
