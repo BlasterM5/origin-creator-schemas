@@ -87,6 +87,7 @@ links:
                     desc: If true, the condition acts inverted.
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-conditions/bi-entity-condition-types
                     extend: [meta_condition_type,meta_bientity_condition_type]
                     more:
@@ -596,6 +597,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-conditions/bi-entity-condition-types
                     extend: [meta_condition_type,meta_entity_condition_type]
                     more:
@@ -2182,6 +2184,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/conditions/
                     extend: [meta_condition_type,meta_item_condition_type]
                     more:
@@ -2578,6 +2581,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/conditions/
                     extend: [meta_condition_type,meta_block_condition_type]
                     more:
@@ -2887,6 +2891,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/conditions/
                     extend: [meta_condition_type,meta_fluid_condition_type]
                     more:
@@ -3008,6 +3013,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/conditions/
                     extend: [meta_condition_type,meta_biome_condition_type]
                     more:
@@ -3164,6 +3170,7 @@ links:
                     desc: Whether or not this condition is inverted (This condition passes only when the conditions are NOT met).
                     type: boolean
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/conditions/
                     extend: [meta_condition_type,meta_damage_condition_type]
                     more:
@@ -3513,6 +3520,7 @@ links:
           - origins:disguise
           - origins:execute_command
           - origins:explode
+          - origins:from_set
           - origins:grab
           - origins:morph
           - origins:mount
@@ -3555,9 +3563,38 @@ links:
             type: object
             props:
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/actions/
                     extend: [meta_action_type,meta_bientity_action_type]
                     more:
+                        string-origins:from_set:
+                            bientity_condition:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/from_set/
+                                desc: The action only runs for entities that pass this condition, which is tested with the new actor and the target.
+                                link: bientity_condition
+                            set:
+                                desc: The ID of the entity set power.
+                                link: meta_power_id
+                                required: true
+                            iterate:
+                                desc: |
+                                    Where the new actors come from: owners for everyone whose set contains the actor, or members for everyone in the actor's own set. Leave it out to use both.
+                                link: set_iteration
+                            limit:
+                                desc: The most entities to run the action for. 0 or less means no limit.
+                                type: integer
+                                default: 0
+                            reverse:
+                                desc: Whether to go through the entities in reverse order.
+                                type: boolean
+                            include_offline:
+                                desc: Also uses players who are offline, as read-only copies.
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/action_on_entity_set/#reaching-players-who-are-offline
+                                type: boolean
+                            bientity_action:
+                                desc: The action to run for each entity that was found. That entity is the actor, and the target is the one this action already had.
+                                link: bientity_action
+                                required: true
                         string-origins:use:
                             stack:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/use/
@@ -4819,6 +4856,7 @@ links:
           - origins:heal
           - origins:inventory_action
           - origins:modify_death_ticks
+          - origins:modify_rotation
           - origins:open_swap_menu
           - origins:passenger_action
           - origins:play_sound
@@ -4835,6 +4873,9 @@ links:
           - origins:set_fall_distance
           - origins:set_on_fire
           - origins:set_string_resource
+          - origins:show_toast
+          - origins:sleep
+          - origins:stop_sound
           - origins:swing_hand
           - origins:team
           - origins:teleport
@@ -4937,11 +4978,80 @@ links:
             type: object
             props:
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/actions/
                     extend: [meta_action_type,meta_entity_action_type]
                     more:
+                        string-origins:show_toast:
+                            title:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/show_toast/
+                                desc: The first line of the toast. It is yellow unless the text has its own color.
+                                link: text_component
+                                required: true
+                            description:
+                                desc: The text under the title. It is white unless the text has its own color.
+                                link: text_component
+                                required: true
+                            texture:
+                                desc: The background of the toast (see Textures). An empty string or a texture that doesn't exist gives the default.
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/show_toast/#textures
+                                link: meta_texture
+                            icon:
+                                desc: An item or a texture drawn on the left. Without it, the text starts further to the left.
+                                link: icon
+                            duration:
+                                desc: How long the toast stays, in ticks. The player's Notification Time setting multiplies it.
+                                unspec: true
+                                or:
+                                  - type: integer
+                                    default: 100
+                                  - title: expression
+                                    link: expression
+                        string-origins:modify_rotation:
+                            yaw:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_rotation/
+                                desc: |
+                                    The direction to face, in degrees: 0 is south, 90 west, 180 north and -90 east. Leave it out to keep the current one.
+                                link: expression_or_number
+                            pitch:
+                                desc: How far up or down to look, from -90 (straight up) to 90 (straight down). Leave it out to keep the current one.
+                                link: expression_or_number
+                            relative:
+                                desc: Whether yaw and pitch are added to the current rotation.
+                                type: boolean
+                        string-origins:stop_sound:
+                            sound:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/stop_sound/
+                                desc: The sound event to stop, or a list of them. Leave it out to stop every sound.
+                                aliases: [sounds]
+                                link: sound_or_array
+                            category:
+                                desc: Only stops sounds in this category.
+                                link: sound_category
+                            fade_out:
+                                desc: How many ticks the sounds take to fade out. 0 cuts them off. An expression is evaluated against the entity.
+                                aliases: [fadeout]
+                                unspec: true
+                                or:
+                                  - type: integer
+                                    default: 0
+                                  - title: expression
+                                  - link: expression
+                            self_only:
+                                desc: Whether the sounds only stop for the entity itself, while everyone else keeps hearing them. Does nothing when the entity isn't a player.
+                                type: boolean
+                        string-origins:sleep:
+                            replace_spawn_point:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/sleep/
+                                desc: Whether the place becomes the player's spawn point. They can respawn there although it has no bed.
+                                aliases: [set_spawn_point]
+                                type: boolean
+                            force:
+                                desc: Whether a player also falls asleep during the day, near monsters and in dimensions where beds don't work.
+                                type: boolean
                         string-origins:use:
                             stack:
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/use/
                                 desc: "The item to use. It goes in the entity's main hand for the use only, and the entity's own item is back in place afterwards. If using it turns it into a different item, such as a bucket into a water bucket, the entity gets that item. Without stack, the entity uses what it holds."
                                 link: item_stack
                                 unspec: true
@@ -6633,9 +6743,9 @@ links:
                                 desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
                                 unspec: true
                                 or:
-                                  - title: boolean
-                                    link: boolean_optional
+                                  - type: boolean
                                   - type: number
+                                  - type: string
                                   - title: text
                                     link: text_component
                         string-origins:set_entity_data:
@@ -6667,9 +6777,9 @@ links:
                                 desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
                                 unspec: true
                                 or:
-                                  - title: boolean
-                                    link: boolean_optional
+                                  - type: boolean
                                   - type: number
+                                  - type: string
                                   - title: text
                                     link: text_component
                         string-origins:change_entity_data:
@@ -6701,9 +6811,9 @@ links:
                                 desc: "The new value: a boolean, number, or text depending on data. For a boolean property, omitting it inverts the current state; for a numeric one, omitting it does nothing; for custom_name, omitting it removes the name."
                                 unspec: true
                                 or:
-                                  - title: boolean
-                                    link: boolean_optional
+                                  - type: boolean
                                   - type: number
+                                  - type: string
                                   - title: text
                                     link: text_component
                         string-origins:modify_resource:
@@ -7509,40 +7619,37 @@ links:
                             text:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/text
                                 desc: What to display. A plain string/text component, or a list of text entries (see below) concatenated in order — entries whose condition fails are skipped.
-                                or:
-                                  - title: simple
-                                    aliases: [string]
-                                    type: string
-                                    ext: true
-                                    required: true
-                                  - title: single
-                                    aliases: [object]
-                                    link: text_component
-                                  - title: multiple
-                                    aliases: [list]
-                                    type: list
-                                    vals:
-                                        link: text_component
+                                link: text_component_advanced
                                 required: true
                             bar:
                                 desc: Where to display the text.
                                 enum: ['actionbar','title','subtitle','top_left','top_center','top_right','left','right','bottom_left','bottom_right']
                                 unspec: true
-                            bold:
-                                desc: Base bold styling.
-                                type: boolean
-                            italic:
-                                desc: Base italic styling.
-                                type: boolean
-                            underlined:
-                                desc: Base underline styling.
-                                type: boolean
-                            strikethrough:
-                                desc: Base strikethrough styling.
-                                type: boolean
-                            obfuscated:
-                                desc: Base obfuscated styling.
-                                type: boolean
+                            x:
+                                desc: Moves the text sideways from bar, in GUI pixels. Positive is right.
+                                unspec: true
+                                or:
+                                  - type: integer
+                                    default: 0
+                                  - title: expression
+                                    link: expression
+                            y:
+                                desc: Moves the text up or down from bar, in GUI pixels. Positive is down.
+                                unspec: true
+                                or:
+                                  - type: integer
+                                    default: 0
+                                  - title: expression
+                                    link: expression
+                            z:
+                                desc: The order texts are drawn in, lowest first. Below 0 the text is drawn behind overlays, and above 0 it is drawn in front of them.
+                                href: https://0vergrown.github.io/Handbook/docs/datapack/powers/overlay/
+                                unspec: true
+                                or:
+                                  - type: integer
+                                    default: 0
+                                  - title: expression
+                                    link: expression
                             fadein:
                                 desc: Fade-in time in ticks.
                                 type: integer
@@ -7899,6 +8006,7 @@ links:
             type: object
             props:
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/actions/
                     extend: [meta_action_type,meta_item_action_type]
                     more:
@@ -8178,6 +8286,7 @@ links:
             type: object
             props:
                 type:
+                    required: true
                     href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/actions/
                     extend: [meta_action_type,meta_block_action_type]
                     more:
@@ -8693,15 +8802,26 @@ links:
             type:
                 href: https://0vergrown.github.io/Handbook/docs/datapack/origins/badges/
                 desc: The namespace and ID of the desired badge type.
-                enum: [origins:sprite, origins:crafting_recipe, origins:keybind, origins:tooltip]
+                enum:
+                  - origins:sprite
+                  - origins:crafting_recipe
+                  - origins:keybind
+                  - origins:tooltip
                 more:
                     string-origins:sprite: {}
                     string-origins:crafting_recipe:
                         recipe:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/origins/badge_crafting_recipe
-                            desc: The id of the recipe to display. It is looked up at data-pack load and its grid is drawn from the real recipe.
-                            id: recipes
-                            link: power_recipe
+                            desc: |
+                                The recipe to show: the ID of a loaded recipe (from a data pack, or one an apoli:recipe power adds), or the recipe written out in full. The grid is drawn from the real recipe when badges are sent to players. A written-out recipe is only drawn, never made craftable.
+                            required: true
+                            or:
+                              - title: predefined
+                                link: meta_recipes
+                              - title: custom
+                                aliases: [recipe,string]
+                                id: recipes
+                                link: power_recipe
                         prefix:
                             desc: A line shown above the grid.
                             link: text_component
@@ -8711,21 +8831,32 @@ links:
                     string-origins:keybind:
                         text:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/origins/badge_keybind
-                            desc: A translation key, not a literal. Its first argument (%s) is filled with the bound key name.
-                            link: text_component
+                            desc: A translation key, not literal text. Its first argument (%s) is filled with the bound key's name, and the translation can contain ${} text.
+                            type: string
+                            required: true
                         key:
-                            desc: Which keybind's bound key fills the text. Default key.apoli.primary_active.
+                            desc: The key to report. Match it to the power's own key.
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/key/
                             link: meta_keybind
                     string-origins:tooltip:
                         text:
-                            desc: The text to use in the tooltip when hovering over the badge.
+                            desc: The hover text. A plain string is literal text, and an object can use a translation key or styling. It can contain ${} text, filled in for the player looking at it.
                             link: text_component
+                            required: true
             sprite:
-                desc: The full path of the texture to draw, such as my_pack:textures/gui/badge/water.png.
+                desc: The full path of the texture to draw, such as origins:textures/gui/badge/isaacfanta/recipe.png.
                 link: meta_texture
+                required: true
             fallback:
                 desc: Textures to draw when sprite isn't in any loaded resource pack. The first one that exists is used.
-                link: meta_texture
+                unspec: true
+                or:
+                    - title: single
+                    link: meta_texture
+                    - title: multiple
+                    type: list
+                    vals:
+                        link: meta_texture
     meta_power_type:
         enum:
           - $Regular Types
@@ -8826,6 +8957,7 @@ links:
           - origins:action_on_sending_message
           - origins:action_on_swap
           - origins:action_on_tame
+          - origins:action_on_totem_pop
           - origins:action_on_use
           - origins:action_on_wake_up
           - origins:action_over_time
@@ -8845,6 +8977,7 @@ links:
           - origins:modify_crafting
           - origins:modify_cursor_speed
           - origins:modify_damage
+          - origins:modify_death_message
           - origins:modify_enchantability
           - origins:modify_enchantment_level
           - origins:modify_exhaustion
@@ -9034,11 +9167,41 @@ links:
                 link: entity_condition
                 gap: true
             type:
+                required: true
                 desc: Which power type this is.
                 href: https://0vergrown.github.io/Handbook/docs/datapack/introduction/powers/
                 hooks: [fix_cond]
                 extend: meta_power_type
                 more:
+                    string-origins:action_on_totem_pop:
+                        damage_condition:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/action_on_totem_pop/
+                            desc: If set, the action only runs when the hit that would have killed the entity passes this condition.
+                            link: damage_condition
+                        entity_action:
+                            desc: Runs on the entity the totem saved.
+                            link: entity_action
+                    string-origins:modify_death_message:
+                        bientity_condition:
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_death_message/
+                            desc: If set, the power only works when this condition passes. The actor is the killer and the target is the entity that died. It never passes for a death without a killer.
+                            link: bientity_condition
+                        damage_condition:
+                            desc: If set, the power only works when the killing damage passes this condition.
+                            link: damage_condition
+                        message:
+                            desc: The new message. See Names in the message.
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_death_message/#names-in-the-message
+                            link: text_component
+                        side:
+                            desc: |
+                                Which deaths the power covers: "target" for the holder's own, or "actor" for those the holder causes. See Whose death.
+                            href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_death_message/#whose-death
+                            enum: [actor,target]
+                            unspec: true
+                        clear:
+                            desc: Whether to keep the message out of the chat. The player who died still reads it on the death screen.
+                            type: boolean
                     string-origins:replace_texture:
                         textures:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/replace_texture/
@@ -10263,7 +10426,6 @@ links:
                         message:
                             desc: "Shown above the hotbar each time the power stops the holder."
                             link: text_component
-                            unspec: true
                     string-origins:prevent_gun_reload:
                         gun:
                             href: https://0vergrown.github.io/Handbook/docs/compat/guns/prevent_gun_reload/
@@ -10277,7 +10439,6 @@ links:
                         message:
                             desc: "Shown above the hotbar each time the power stops the holder."
                             link: text_component
-                            unspec: true
                     string-origins:action_on_gun_fire:
                         gun:
                             href: https://0vergrown.github.io/Handbook/docs/compat/guns/prevent_gun_reload/
@@ -10937,7 +11098,7 @@ links:
                             default: true
                         water_sensitive:
                             desc: |
-                                Passed to LambDynamicLights: when true the emitted light is suppressed underwater, the way a torch would be.
+                                When true, the light goes out while the entity is underwater, the way a torch's would.
                             type: boolean
                     string-origins:entity_glow:
                         entity_condition:
@@ -12408,9 +12569,7 @@ links:
                             link: text_component
                         texts:
                             desc: If set, apply these strings as a tooltip.
-                            type: list
-                            vals:
-                                link: text_component
+                            link: text_component_array
                         order:
                             desc: Determines the placement order of the tooltip(s) of the power.
                             type: integer
@@ -14379,7 +14538,16 @@ links:
                             link: block_condition
                         message:
                             desc: The message that will be shown when sleep is prevented this way.
-                            link: text_component
+                            type: object
+                            id: item_modifiers
+                            extend: jsontxtbase
+                            props:
+                                translate:
+                                    desc: A translation identifier, corresponding to the identifiers found in loaded language files. Displayed as the corresponding text in the player's selected language. If no corresponding translation can be found, the identifier itself is used as the translated text.
+                                    type: string
+                                with:
+                                    desc: Optional. A list of raw JSON text components to be inserted into slots in the translation text. Ignored if translate is not present.
+                                    link: text_component_array
                         set_spawn_point:
                             desc: Determines whether the spawnpoint of the player is set upon right-clicking a bed while being prevented. (similar to what happens when you right-click a bed while it’s daytime)
                             type: boolean
@@ -14692,6 +14860,7 @@ links:
             type:
                 desc: ID of the desired Power Type.
                 type: string
+                required: true
         extra:
             link: nany
     power:
@@ -15897,6 +16066,9 @@ links:
             aliases: [object]
             type: object
             props:
+                bientity_condition:
+                    desc: Who can be named. The sender is the actor and the one who is named is the target.
+                    link: bientity_condition
                 filter:
                     desc: A regular expression tested against the message.
                     type: string
@@ -15911,6 +16083,7 @@ links:
                         starts_with	The message begins with the pattern
                         ends_with	The message ends with the pattern
                     enum: ['contains','full','word','starts_with','ends_with']
+                    default: 0
                 literal:
                     desc: |
                         Treat filter as plain text instead of a regular expression. Use this when the word contains characters like (, [ or ?.
@@ -15929,6 +16102,10 @@ links:
                 after_action:
                     desc: Run after the power’s entity_action.
                     link: entity_action
+                bientity_action:
+                    desc: Runs on every player or entity that the message or command names, right before after_action. The sender is the actor. See Naming someone.
+                    href: https://0vergrown.github.io/Handbook/docs/datapack/powers/action_on_sending_message/#naming-someone
+                    link: bientity_action
                 replacement:
                     desc: Rewrite the matched text before the message is broadcast. Regex replacements work, so $1 is the first capture group.
                     type: string
@@ -16080,10 +16257,13 @@ links:
         type: object
         props:
             condition:
-                desc: Per-overlay condition, inside overlays only. Checked every frame; an overlay whose condition fails is skipped while the rest keep drawing. On the single-overlay spelling the power’s own condition already does this job.
-                link: entity_condition
-            texture:
                 href: https://0vergrown.github.io/Handbook/docs/datapack/powers/overlay/
+                desc: A condition for one overlay, inside overlays only. It is checked every frame, and an overlay whose condition fails is skipped while the rest keep drawing. With a single overlay, the power's own condition does this job.
+                link: entity_condition
+            bientity_condition:
+                desc: Used with set. Members that fail it aren't drawn. The actor is the player looking at the screen and the target is the member. It is checked on the client, which doesn't know things like a mob's attack target.
+                link: bientity_condition
+            texture:
                 desc: The namespace and ID of the texture to use as an overlay.
                 link: meta_texture
                 required: true
@@ -16093,45 +16273,42 @@ links:
                 enum: ['@s','@p']
             set:
                 desc: An apoli:entity_set power. Draws the overlay once per member of that set — see Live textures.
+                href: https://0vergrown.github.io/Handbook/docs/datapack/powers/overlay/#live-textures
                 link: meta_power_id
             strength:
                 desc: |
                     In texture mode, the alpha the texture is drawn at. In nausea mode, how far it is stretched (1.0 = screen size). Range 0.0–1.0.
                 or:
-                  - type: number
-                    default: 1
-                    min: 0
-                    max: 1
+                  - title: number
+                    link: number_percent
+                    default: 1.0
                   - title: expression
                     link: expression
             red:
                 desc: |
                     Multiplied into the matching colour channel. Range 0.0–1.0.
                 or:
-                  - type: number
-                    default: 1
-                    min: 0
-                    max: 1
+                  - title: number
+                    link: number_percent
+                    default: 1.0
                   - title: expression
                     link: expression
             green:
                 desc: |
                     Multiplied into the matching colour channel. Range 0.0–1.0.
                 or:
-                  - type: number
-                    default: 1
-                    min: 0
-                    max: 1
+                  - title: number
+                    link: number_percent
+                    default: 1.0
                   - title: expression
                     link: expression
             blue:
                 desc: |
                     Multiplied into the matching colour channel. Range 0.0–1.0.
                 or:
-                  - type: number
-                    default: 1
-                    min: 0
-                    max: 1
+                  - title: number
+                    link: number_percent
+                    default: 1.0
                   - title: expression
                     link: expression
             draw_mode:
@@ -16151,7 +16328,8 @@ links:
                 desc: Determines if the overlay is visible in third person.
                 type: boolean
             gui_scale_lock:
-                desc: Draw at this fixed GUI scale instead of the viewer’s. 0 follows the viewer’s setting.
+                desc: Draws at this fixed GUI scale instead of the viewer's. 0 follows the viewer's setting. See Locking the GUI scale.
+                href: https://0vergrown.github.io/Handbook/docs/datapack/powers/overlay/#locking-the-gui-scale
                 unspec: true
                 or:
                   - type: integer
@@ -17066,6 +17244,42 @@ links:
     text_component:
         id: item_modifiers
         link: jsontxt
+    text_component_array:
+        type: list
+        vals:
+            link: text_component
+    text_component_or_array:
+        unspec: true
+        or:
+          - title: single
+            aliases: [object]
+            link: text_component
+          - title: multiple
+            aliases: [lines,list]
+            link: text_component_array
+    text_component_advanced:
+        unspec: true
+        or:
+          - title: simple
+            aliases: [string]
+            type: string
+            ext: true
+          - title: advanced
+            aliases: [object]
+            link: text_component
+          - title: conditioned
+            aliases: [list]
+            type: list
+            vals:
+                type: object
+                props:
+                    text:
+                        desc: The text of this segment. Full vanilla text components work.
+                        link: text_component
+                        required: true
+                    condition:
+                        desc: The segment only shows while this condition passes. It is tested on the player the text is shown to, on the server.
+                        link: entity_condition
     use_trigger:
         desc: |
             Defines when the action is executed.
@@ -17263,16 +17477,7 @@ links:
                             unspec: true
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         texture_location:
                             desc: "The PNG to draw, such as minecraft:textures/block/ice.png. Without texture_width and texture_height, the whole file is stretched to width by height."
@@ -17410,16 +17615,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         text:
                             desc: "What to draw. May contain $(player), $(slider), $(slider:id), $(text_box:id) or $(expression)."
@@ -17538,16 +17734,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         id:
                             desc: "The name conditions, actions and $(text_box:<id>) use to read the text. Give every text box in a menu a different one."
@@ -17647,16 +17834,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         anchor:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/gui/#laying-out-the-menu
@@ -17713,16 +17891,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         texture_location:
                             desc: "The PNG to draw, stretched to the button's size unless texture_width or texture_height is set. Without it, the button looks like a vanilla button."
@@ -17869,16 +18038,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         id:
                             desc: "The name apoli:slider uses to read this slider. Give every slider in a menu a different one."
@@ -18007,16 +18167,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         entity_type:
                             desc: "Draws a new entity of this type that exists only on the player's screen."
@@ -18129,16 +18280,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         id:
                             desc: "Slot name used by gui_slot_action, modify_gui_slot, gui_craft, gui_slot and item_in_gui."
@@ -18213,16 +18355,7 @@ links:
                             link: entity_condition
                         tooltip:
                             desc: "Lines shown next to the mouse while it's over the element. They can hold $(...) values."
-                            unspec: true
-                            or:
-                              - title: single
-                                aliases: [string,object]
-                                link: text_component
-                              - title: multiple
-                                aliases: [list]
-                                type: list
-                                vals:
-                                    link: text_component
+                            link: text_component_or_array
                             gap: below
                         id:
                             desc: |
@@ -18624,16 +18757,6 @@ links:
             type: list
             vals:
               type: string
-    meta_text_or_array:
-        unspec: true
-        or:
-          - title: single
-            link: text_component
-          - title: multiple
-            aliases: [lines,list]
-            type: list
-            vals:
-              link: text_component
     meta_texture:
         helper:
             title: Texture
