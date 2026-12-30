@@ -14150,7 +14150,7 @@ links:
                             props:
                                 translate:
                                     desc: A translation identifier, corresponding to the identifiers found in loaded language files. Displayed as the corresponding text in the player's selected language. If no corresponding translation can be found, the identifier itself is used as the translated text.
-                                    type: string
+                                    link: meta_key
                                 with:
                                     desc: Optional. A list of raw JSON text components to be inserted into slots in the translation text. Ignored if translate is not present.
                                     link: text_component_array
@@ -15541,6 +15541,10 @@ links:
                     vals:
                         link: nbt
                 unspec: none
+    jsontxt:
+        # Fixes the one direct translate key field in one particular power
+        id: item_modifiers
+        link: jsontxt
     keybind:
         href: https://0vergrown.github.io/Handbook/docs/datapack/data-types/key
         desc: Defines which key an active power reacts to - a built-in key or one you define in a datapack. See the doc for more information.
