@@ -119,11 +119,7 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-conditions/raycast/
                                 desc: "How far the ray reaches. Without it, the ray reaches as far as the actor can hit an entity: its minecraft:player.entity_interaction_range, or 3 for anything without that attribute. Default the actor's reach."
                                 aliases: [entity_distance]
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block:
                                 desc: "Whether blocks between the actor and the target make the condition fail. Default true."
                                 link: boolean_optional
@@ -287,12 +283,8 @@ links:
                             amount:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-conditions/damage_would_kill/
                                 desc: The raw damage to simulate, before any reduction. Expressions are evaluated on the actor.
-                                or:
-                                  - type: number
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_number
                             damage_type:
                                 desc: The damage type to simulate, e.g. player_attack.
                                 link: damage_type
@@ -857,11 +849,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The number of sets to compare against. Default 1."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:possessed:
                             bientity_condition:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/possessed/
@@ -909,11 +897,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The value the rate is compared against."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:in_set:
                             set:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/in_entity_set/
@@ -926,11 +910,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The number of sets to compare against. Default 1."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:nothing: {}
                         string-origins:all_of:
                             conditions:
@@ -1672,11 +1652,7 @@ links:
                             distance:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/raycast
                                 desc: Determines the maximum distance the raycast will travel.
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block:
                                 desc: Determines whether the raycast should include blocks.
                                 type: boolean
@@ -1705,21 +1681,13 @@ links:
                                 link: bientity_condition
                             entity_distance:
                                 desc: Determines the distance of the raycast for entities if entity is set to true. If absent, it will use the higher value between the entity’s attack range (with Reach Entity Attributes compatibility) or the distance field.
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block_condition:
                                 desc: If specified, the entity condition type will check if the block that was hit by the raycast fulfills this block condition type.
                                 link: block_condition
                             block_distance:
                                 desc: Determines the distance of the raycast for blocks if block is set to true. If absent, it will use the higher value between the entity’s block reach (with Reach Entity Attributes compatibility) or the distance field.
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                         string-origins:relative_health:
                             comparison:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/relative_health
@@ -1735,21 +1703,14 @@ links:
                                 link: meta_power_id
                             position:
                                 desc: Which slot of a table resource to read. Omit it and the condition passes if any slot satisfies the comparison.
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             comparison:
                                 desc: Determines how the value of the specified power should be compared to the specified value.
                                 link: comparison
                             compare_to:
                                 desc: The value the resource is compared against. As an Expression it is re-evaluated every time the condition is tested, so you can compare a resource against another resource, an entity stat, or any math over them.
                                 required: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                         string-origins:string:
                             value:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/string/
@@ -1799,12 +1760,8 @@ links:
                                 link: comparison
                             compare_to:
                                 desc: What to compare against.
-                                or:
-                                  - type: number
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_number
                         string-origins:scoreboard:
                             name:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-conditions/scoreboard
@@ -2602,11 +2559,7 @@ links:
                                 unspec: true
                             compare_to:
                                 desc: "The value the rate is compared against."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:nothing: {}
                         string-origins:all_of:
                             conditions:
@@ -3615,11 +3568,7 @@ links:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/possess/
                                 desc: "How long the possession lasts, in ticks. Leave it out (or use 0 or less) for a possession that lasts until something ends it. It is evaluated once, when the possession starts. Default -1 (until ended)."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             host_attacks:
                                 desc: "The possessor's melee attacks are made by the host. They need a full attack charge, and a host without an attack damage attribute, such as a pig, leaves the possessor's own punch in place. Set it to false to keep the possessor's attacks. Default true."
                                 type: boolean
@@ -3648,11 +3597,7 @@ links:
                                         from_position:
                                             desc: Which slot of from to read.
                                             aliases: [from_index,from_slot]
-                                            unspec: true
-                                            or:
-                                              - type: integer
-                                              - title: expression
-                                                link: expression
+                                            link: expression_or_integer
                                     string-target:
                                         from:
                                             desc: "Reads the incoming value from this resource on the target."
@@ -3662,11 +3607,7 @@ links:
                                         from_position:
                                             desc: Which slot of from to read.
                                             aliases: [from_index,from_slot]
-                                            unspec: true
-                                            or:
-                                              - type: integer
-                                              - title: expression
-                                                link: expression
+                                            link: expression_or_integer
                             side:
                                 aliases: [recipient]
                                 desc: "Whose resource is written: \"actor\" or \"target\". recipient is accepted as an alias. Default target.\n"
@@ -3674,11 +3615,7 @@ links:
                             position:
                                 desc: "Which slot of a table resource to write. Leave it out on a table and every slot is written."
                                 aliases: [index,slot]
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             modifier:
                                 desc: "Applied to the current value. With from set, only its operation is used and the incoming value is the source slot."
                                 link: attribute_modifier
@@ -3714,11 +3651,7 @@ links:
                                         from_position:
                                             desc: Which slot of from to read.
                                             aliases: [from_index,from_slot]
-                                            unspec: true
-                                            or:
-                                              - type: integer
-                                              - title: expression
-                                                link: expression
+                                            link: expression_or_integer
                                     string-target:
                                         from:
                                             desc: "Reads the incoming value from this resource on the target."
@@ -3728,11 +3661,7 @@ links:
                                         from_position:
                                             desc: Which slot of from to read.
                                             aliases: [from_index,from_slot]
-                                            unspec: true
-                                            or:
-                                              - type: integer
-                                              - title: expression
-                                                link: expression
+                                            link: expression_or_integer
                             side:
                                 aliases: [recipient]
                                 desc: "Whose resource is written: \"actor\" or \"target\". recipient is accepted as an alias. Default target.\n"
@@ -3740,11 +3669,7 @@ links:
                             position:
                                 desc: "Which slot of a table resource to write. Leave it out on a table and every slot is written."
                                 aliases: [index,slot]
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             modifier:
                                 desc: "Applied to the current value. With from set, only its operation is used and the incoming value is the source slot."
                                 link: attribute_modifier
@@ -3752,11 +3677,7 @@ links:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/possess/
                                 desc: "(ALIAS) How long the possession lasts, in ticks. Leave it out (or use 0 or less) for a possession that lasts until something ends it. It is evaluated once, when the possession starts."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             host_attacks:
                                 desc: "The possessor's melee attacks are made by the host. They need a full attack charge, and a host without an attack damage attribute, such as a pig, leaves the possessor's own punch in place. Set it to false to keep the possessor's attacks. Default true."
                                 type: boolean
@@ -3944,13 +3865,7 @@ links:
                                 unspec: true
                             vector:
                                 desc: "The whole velocity as one vector ({x,y,z}, a list, or an expression like vec(0, 1, 0)). Used instead of x / y / z; space and set still apply."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                         string-origins:aggro_at:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/aggro_at/
@@ -4044,11 +3959,7 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/damage
                                 desc: How much damage to deal. Left out, the target's max health is the base value for the modifiers.
                                 aliases: [damage]
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             damage_type:
                                 desc: The damage type, which decides part of the death message and, through damage type tags, whether the damage bypasses armor, shields and so on.
                                 link: damage_type
@@ -4119,11 +4030,7 @@ links:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/grab
                                 desc: How long the grab lasts, in ticks. Leave it out (or use 0 or less) for a grab that lasts until it is released. It is evaluated once, when the grab starts.
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             distance:
                                 desc: How far in front of the actor's eyes the target is held, in blocks. It is evaluated again every tick against the grabber, so an expression makes the hold reach in and out while the grab runs.
                                 or:
@@ -4149,25 +4056,13 @@ links:
                             x:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions/mount/
                                 desc: "A sideways offset added to the rider's seat position. Default 0."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             y:
                                 desc: "A vertical offset added to the rider's seat position. Default 0."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             z:
                                 desc: "A forward offset added to the rider's seat position. Default 0."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             space:
                                 desc: "How x, y and z are read. world is absolute, and the local spaces rotate the offset with the vehicle, so a shoulder stays a shoulder when the vehicle turns. Default world."
                                 link: space
@@ -4215,11 +4110,7 @@ links:
                             distance:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/raycast
                                 desc: "The maximum range for both blocks and entities. Without it, the ray reaches as far as the entity can (see the notes in the link). Defaults to the entity’s effective reach."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block:
                                 desc: "Whether the ray can hit blocks."
                                 type: boolean
@@ -4258,35 +4149,17 @@ links:
                                     link: expression
                             entity_distance:
                                 desc: "The maximum range for entities only. It overrides distance for entities, and with neither set the entity's entity reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block_distance:
                                 desc: "The maximum range for blocks only. It overrides distance for blocks, and with neither set the entity's block reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             radius:
                                 desc: "Thickens the ray into a beam for entity hits. It takes a number or expression for every axis, or a vector { \"x\": .., \"y\": .., \"z\": .. } with a number or expression in each, for width, height and depth. Entities within this half-size of the ray line are hit. Blocks still use the centre line.\n"
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             cone_angle:
                                 desc: "Turns entity hits into a cone attack that hits every entity with any part of its hitbox within this many degrees of the ray direction, out to the entity range, including one the centre line passes through. It takes the place of radius for entities, and blocks still follow the centre line."
-                                unspec: true
                                 gap: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             bientity_condition:
                                 desc: "Only entities that pass this count as hits, with the source as the actor and the candidate as the target."
                                 link: bientity_condition
@@ -4355,11 +4228,7 @@ links:
                             distance:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/raycast
                                 desc: "The maximum range for both blocks and entities. Without it, the ray reaches as far as the entity can (see the notes in the link). Defaults to the entity’s effective reach."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block:
                                 desc: "Whether the ray can hit blocks."
                                 type: boolean
@@ -4398,35 +4267,17 @@ links:
                                     link: expression
                             entity_distance:
                                 desc: "The maximum range for entities only. It overrides distance for entities, and with neither set the entity's entity reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block_distance:
                                 desc: "The maximum range for blocks only. It overrides distance for blocks, and with neither set the entity's block reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             radius:
                                 desc: "Thickens the ray into a beam for entity hits. It takes a number or expression for every axis, or a vector { \"x\": .., \"y\": .., \"z\": .. } with a number or expression in each, for width, height and depth. Entities within this half-size of the ray line are hit. Blocks still use the centre line.\n"
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             cone_angle:
                                 desc: "Turns entity hits into a cone attack that hits every entity with any part of its hitbox within this many degrees of the ray direction, out to the entity range, including one the centre line passes through. It takes the place of radius for entities, and blocks still follow the centre line."
-                                unspec: true
                                 gap: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             bientity_condition:
                                 desc: "Only entities that pass this count as hits, with the source as the actor and the candidate as the target."
                                 link: bientity_condition
@@ -5023,7 +4874,7 @@ links:
                                   - type: integer
                                     default: 0
                                   - title: expression
-                                  - link: expression
+                                    link: expression
                             self_only:
                                 desc: Whether the sounds only stop for the entity itself, while everyone else keeps hearing them. Does nothing when the entity isn't a player.
                                 type: boolean
@@ -5250,25 +5101,13 @@ links:
                                 unspec: true
                             x:
                                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet. Default the entity's eyes."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             y:
                                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             z:
                                 desc: "Puts the camera at this spot. A coordinate left out is taken from the view entity's feet."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             dimension:
                                 desc: "Takes the picture in this dimension. Default the entity's."
                                 link: dimension
@@ -5282,18 +5121,10 @@ links:
                                 link: space
                             pitch:
                                 desc: "The camera's up and down angle."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             yaw:
                                 desc: "The camera's left and right angle."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             facing_entity:
                                 desc: "Turns the camera to face the view entity. Default false."
                                 type: boolean
@@ -5379,18 +5210,10 @@ links:
                                 unspec: true
                             index:
                                 desc: "Which picture to use in stacked photographs or developed film, counted from 0. On film, 0 is the newest frame. Default 0."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             limit:
                                 desc: "The most entities to use from each picture, nearest the camera first. 0 uses all of them."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             all:
                                 desc: "Uses every picture in the item instead of one. Default false."
                                 type: boolean
@@ -5442,11 +5265,7 @@ links:
                                 unspec: true
                             index:
                                 desc: "Which picture to use in stacked photographs or developed film, counted from 0. On film, 0 is the newest frame. Default 0."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             to:
                                 desc: "Where to go:\ncenter\t\t\tBeside the block the camera pointed at, on the side the camera saw.\ncamera\t\t\tThe spot the picture was taken from.\nsubject\t\t\tWhere the entity nearest the camera stood.\ncurrent_subject\tWhere the entity nearest the camera is now, skipping the one teleporting. It can be in another dimension. Default center.\n"
                                 enum: [center, camera, subject, current_subject]
@@ -5460,11 +5279,7 @@ links:
                                 default: true
                             max_distance:
                                 desc: "Fails when the spot is farther than this, or in another dimension."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             before_action:
                                 desc: "Runs on the entity just before it's moved, with picture_x, picture_y and picture_z set to the spot. It doesn't run when apoli:prevent_teleport stops the teleport."
                                 link: entity_action
@@ -5502,28 +5317,16 @@ links:
                                 enum: [entity, chunk, dimension, server]
                             rate:
                                 desc: "Logical ticks per second. 20 is normal speed, and 0 stops everything."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             frozen:
                                 desc: "Stops ticking entirely, whatever the rate."
                                 link: boolean_optional
                             step:
                                 desc: "Lets a frozen scope run this many ticks and then freeze again, like /tick step for one scope."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             sprint:
                                 desc: "Runs the scope at full speed for this many ticks, ignoring its rate."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             reset:
                                 desc: "Clears every override on that scope and gives it back the normal flow of time. Every other field is ignored. Default false."
                                 type: boolean
@@ -5787,13 +5590,7 @@ links:
                                     link: expression
                             vector:
                                 desc: "The whole velocity as one vector ({x,y,z}, a list, or an expression like vec(0, 1, 0)). Used instead of x / y / z; space and set still apply."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             space:
                                 desc: How the direction of the velocity is worked out.
                                 link: space
@@ -5811,10 +5608,7 @@ links:
                                     link: expression
                             levels:
                                 desc: Experience levels to give. A negative number takes levels away.
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:advancement:
                             advancement:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/advancement
@@ -6085,11 +5879,7 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/damage
                                 desc: How much damage to deal. Left out, the entity's max health is the base value for the modifiers.
                                 aliases: [damage]
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             damage_type:
                                 href: https://minecraft.wiki/w/Damage_type
                                 desc: The damage type, which decides part of the death message and, through damage type tags, whether the damage bypasses armor, shields and so on.
@@ -6371,12 +6161,8 @@ links:
                             amount:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/exhaust
                                 desc: How much exhaustion to add.
-                                or:
-                                  - type: number
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_number
                         string-origins:explode:
                             bientity_condition:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/explode
@@ -6410,20 +6196,12 @@ links:
                             food:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/feed
                                 desc: How many food points to restore.
-                                or:
-                                  - type: integer
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_integer
                             saturation:
                                 desc: The saturation value of the food, used in the formula above.
-                                or:
-                                  - type: number
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_number
                         string-origins:fire_projectile:
                             entity_type:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/fire_projectile
@@ -6636,22 +6414,14 @@ links:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/freeze/
                                 desc: What to set the freeze counter to. Left out, the entity is frozen solid immediately and stays there — set just far enough past the threshold to survive vanilla’s drain, so freeze damage actually lands. A negative value freezes it effectively forever.
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:unfreeze: {}
                         string-origins:gain_air:
                             value:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/gain_air
                                 desc: How much breath to restore.
-                                or:
-                                  - type: integer
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_integer
                         string-origins:give:
                             stack:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/give
@@ -6690,12 +6460,8 @@ links:
                             amount:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/heal
                                 desc: How much health to restore. A negative amount removes that much health.
-                                or:
-                                  - type: number
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_number
                         string-origins:modify_death_ticks:
                             modifier:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_death_ticks
@@ -6814,11 +6580,7 @@ links:
                             position:
                                 desc: Which slot of a table resource to change. Leave it out on a table and every slot is changed. index and slot are accepted as aliases.
                                 aliases: [index,slot]
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             from:
                                 desc: Copies from this resource instead of working out a value from the modifier.
                                 aliases: [from_resource]
@@ -6827,11 +6589,7 @@ links:
                             from_position:
                                 desc: Which slot of from to read.
                                 aliases: [from_index,from_slot]
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:modify_stat:
                             stat:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/modify_stat
@@ -6864,11 +6622,7 @@ links:
                                 required: true
                             index:
                                 desc: Which of the sound event's sound files to play, counting from 0 in the order sounds.json lists them. Leave it out to pick one at random, as Minecraft does. An index past the end of the list also picks at random.
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             category:
                                 link: sound_category
                             volume:
@@ -6898,11 +6652,7 @@ links:
                                 link: text_component
                             number:
                                 desc: A number to print. Written as a number, or as an expression that is evaluated against the entity every time the action runs.
-                                ext: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             message_id:
                                 desc: The logger name the line is written under, so you can filter your prints out of the rest of the log.
                                 type: string
@@ -6971,11 +6721,7 @@ links:
                             distance:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/raycast
                                 desc: "The maximum range for both blocks and entities. Without it, the ray reaches as far as the entity can (see the notes in the link). Defaults to the entity’s effective reach."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block:
                                 desc: "Whether the ray can hit blocks."
                                 type: boolean
@@ -7015,35 +6761,17 @@ links:
                                     link: expression
                             entity_distance:
                                 desc: "The maximum range for entities only. It overrides distance for entities, and with neither set the entity's entity reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             block_distance:
                                 desc: "The maximum range for blocks only. It overrides distance for blocks, and with neither set the entity's block reach is used."
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             radius:
                                 desc: "Thickens the ray into a beam for entity hits. It takes a number or expression for every axis, or a vector { \"x\": .., \"y\": .., \"z\": .. } with a number or expression in each, for width, height and depth. Entities within this half-size of the ray line are hit. Blocks still use the centre line.\n"
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             cone_angle:
                                 desc: "Turns entity hits into a cone attack that hits every entity with any part of its hitbox within this many degrees of the ray direction, out to the entity range, including one the centre line passes through. It takes the place of radius for entities, and blocks still follow the centre line."
-                                unspec: true
                                 gap: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             aim_at_target:
                                 desc: "When cast at a target entity and no direction is set, the ray goes straight at the target's center. Default true."
                                 type: boolean
@@ -7253,12 +6981,8 @@ links:
                             duration:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/entity-actions/set_on_fire
                                 desc: How many seconds the entity burns for.
-                                or:
-                                  - type: integer
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_integer
                             fire_type:
                                 desc: "The type of fire to burn with, such as minecraft:soul from Soul Fire'd. Without it, or without a mod (Prometheus) that adds fire types, the entity catches normal fire."
                                 link: meta_fire_type
@@ -7350,23 +7074,12 @@ links:
                                 required: true
                             count:
                                 desc: How many particles to spawn.
-                                or:
-                                  - type: integer
-                                    required: true
-                                  - title: expression
-                                    link: expression
-                                    required: true
+                                required: true
+                                link: expression_or_integer
                             speed:
                                 desc: |
                                     A number is vanilla's random speed multiplier: every particle flies off in a random direction at up to that speed. A vector gives every particle that exact velocity instead, which is what you want when the particles should travel somewhere. Read through space.
-                                unspec: true
-                                or:
-                                  - type: number
-                                    default: 0
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: vector
+                                link: expression_or_number_or_vector
                             velocity_x:
                                 desc: The same explicit velocity, written per axis. Takes priority over a vector speed. Read through space.
                                 or:
@@ -7403,13 +7116,7 @@ links:
                             spread:
                                 desc: |
                                     The size of the volume the particles scatter through. A single number is the same figure on all three axes; a vector is per axis. Every component may be an expression. Read through space like the offset is, so space: "local" with {"x": 0, "y": 0, "z": 3} draws a line running away from the entity’s face rather than along world south. Unspecified default: {"x": 0.5, "y": 0.5, "z": 0.5}
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
-                                  - title: vector
-                                    link: expression_vector
+                                link: expression_or_number_or_vector
                             offset_x:
                                 desc: The offset of where the particle will be centered in the X axis.
                                 or:
@@ -7698,18 +7405,10 @@ links:
                                 unspec: true
                             yaw:
                                 desc: The horizontal rotation to arrive with. Left alone if not given.
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             pitch:
                                 desc: The vertical rotation to arrive with. Left alone if not given.
-                                unspec: true
-                                or:
-                                  - type: number
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_number
                             loaded_chunks_only:
                                 desc: "Whether the teleport is refused when the destination chunk isn't loaded. Keep this on unless you know the chunk is loaded, because teleporting into unloaded terrain forces chunk generation on the server thread. Use wait_for_chunks to travel to far terrain without that cost."
                                 type: boolean
@@ -8008,21 +7707,13 @@ links:
                             index:
                                 href: https://0vergrown.github.io/Handbook/docs/compat/exposure/update_picture/
                                 desc: "Which picture to use in stacked photographs or developed film, counted from 0. On film, 0 is the newest frame. Default 0."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             all:
                                 desc: "Updates every picture in the item instead of one. Default false."
                                 type: boolean
                             delay:
                                 desc: "Ticks to wait before taking the picture again. Default 5."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             success_action:
                                 desc: "Runs on the item's holder when the new image arrives, once for each picture."
                                 link: entity_action
@@ -8034,10 +7725,7 @@ links:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/item-actions/cooldown/
                                 desc: "How long the cooldown lasts, in ticks (20 ticks is one second). An expression is evaluated once each time the action runs, against the player holding the item."
                                 required: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:store_data:
                             storage:
                                 href: https://0vergrown.github.io/Handbook/docs/datapack/item-actions/store_data/
@@ -8103,10 +7791,7 @@ links:
                                 link: item_action
                             ticks:
                                 desc: The amount of ticks until the action is executed.
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                         string-origins:if_case:
                             cases:
                                 aliases: [actions]
@@ -8304,11 +7989,7 @@ links:
                                 required: true
                             index:
                                 desc: Which of the sound event's sound files to play, counting from 0 in the order sounds.json lists them. Leave it out to pick one at random, as Minecraft does. An index past the end of the list also picks at random. An expression reads the entity that ran the action. Entries of sound can set their own.
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             category:
                                 desc: "The sound category, which decides which volume slider applies."
                                 link: sound_category
@@ -8387,23 +8068,10 @@ links:
                                 required: true
                             count:
                                 desc: "\tHow many particles to spawn. Default 1."
-                                unspec: true
-                                or:
-                                  - type: integer
-                                  - title: expression
-                                    link: expression
+                                link: expression_or_integer
                             speed:
                                 desc: "Vanilla's particle speed parameter, or a vector used as the velocity when velocity_x, velocity_y and velocity_z are all zero."
-                                unspec: true
-                                or:
-                                  - type: number
-                                    default: 0
-                                  - title: expression
-                                    aliases: [string]
-                                    link: expression
-                                  - title: vector
-                                    aliases: [object]
-                                    link: vector
+                                link: expression_or_number_or_vector
                             force:
                                 desc: "Sends the particles to players up to 512 blocks away instead of 32, and ignores their particle setting. Default false."
                                 type: boolean
@@ -10817,12 +10485,8 @@ links:
                         cooldown:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/cooldown/
                             desc: How many ticks the cooldown lasts once triggered.
-                            or:
-                              - type: integer
-                                required: true
-                              - title: expression
-                                link: expression
-                                required: true
+                            required: true
+                            link: expression_or_integer
                         hud_render:
                             desc: "How the cooldown is shown on the HUD. The bar fills as the cooldown recovers and disappears when it is ready."
                             link: hud_render
@@ -10832,11 +10496,7 @@ links:
                             default: true
                         start_value:
                             desc: "Ticks left when the power is first granted. 0 starts it ready, and cooldown starts it as if just used. Default 0."
-                            unspec: true
-                            or:
-                              - type: integer
-                              - title: expression
-                                link: expression
+                            link: expression_or_integer
                         on_change:
                             desc: "Runs an action when the value reaches one you name. For a cooldown, that is every value it counts down through."
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/resource/#reacting-to-changes
@@ -11837,12 +11497,8 @@ links:
                             link: particle_effect
                         frequency:
                             desc: Determines how often the particles should spawn (interval in ticks).
-                            or:
-                              - type: integer
-                                required: true
-                              - title: expression
-                                link: expression
-                                required: true
+                            required: true
+                            link: expression_or_integer
                         count:
                             desc: How many particles spawn each time.
                             or:
@@ -11915,12 +11571,7 @@ links:
                         spread:
                             desc: |
                                 The size of the volume the particles scatter through. A single number is the same figure on all three axes; a vector is per axis. Every component may be an expression. Read through space like the offset is, so space: "local" with {"x": 0, "y": 0, "z": 3} draws a line running away from the entity’s face rather than along world south.
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
-                              - title: vector
-                                link: expression_vector
+                            link: expression_or_number_or_vector
                         visible_in_first_person:
                             desc: Determines whether the particle type should be visible in first person.
                             type: boolean
@@ -12168,11 +11819,7 @@ links:
                                     link: scale_type
                         scale:
                             desc: A straight multiplier. 2 is twice the size, 0.5 is half.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         modifier:
                             desc: A modifier applied to scale (or to 1.0 when scale is absent).
                             link: attribute_modifier
@@ -13789,11 +13436,7 @@ links:
                         velocity:
                             href: https://0vergrown.github.io/Handbook/docs/datapack/powers/modify_falling/
                             desc: Determines the speed of the falling velocity.
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                link: expression
+                            link: expression_or_number
                         modifier:
                             desc: A single modifier applied to the gravity that survives the velocity step. Unlike velocity this can speed a fall up.
                             link: attribute_modifier
@@ -14167,11 +13810,7 @@ links:
                             default: 0
                         rate:
                             desc: Logical ticks per second. 20 is normal speed, 10 is half speed, 0 stops everything. Omit it to leave the rate inherited and only set frozen.
-                            unspec: true
-                            or:
-                              - type: integer
-                              - title: expression
-                                link: expression
+                            link: expression_or_integer
                         frozen:
                             desc: Stops ticking entirely, regardless of rate.
                             type: boolean
@@ -17873,12 +17512,7 @@ links:
                                 link: expression
                         text_y:
                             desc: "Default centered."
-                            unspec: true
-                            or:
-                              - type: integer
-                              - title: expression
-                                aliases: [string]
-                                link: expression
+                            link: expression_or_integer
                             gap: below
                         x:
                             desc: "The label's distance from the top of the button, in pixels. Without it, the label is centered from top to bottom."
@@ -17987,12 +17621,7 @@ links:
                             gap: below
                         start_value:
                             desc: "The value before the player has moved the slider, and every time the menu opens when its memory is off."
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                aliases: [string]
-                                link: expression
+                            link: expression_or_number
                         min:
                             desc: "The value at the left end."
                             unspec: true
@@ -18124,12 +17753,7 @@ links:
                             default: true
                         scale:
                             desc: "How many GUI pixels one block takes. Without it, the entity is sized to fit inside width by height."
-                            unspec: true
-                            or:
-                              - type: number
-                              - title: expression
-                                aliases: [string]
-                                link: expression
+                            link: expression_or_number
                         show_scale:
                             desc: "Draws the entity bigger or smaller by its scale, such as from the minecraft:generic.scale attribute, instead of fitting every entity to the box."
                             type: boolean
