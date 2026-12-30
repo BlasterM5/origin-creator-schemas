@@ -8852,10 +8852,10 @@ links:
                 unspec: true
                 or:
                     - title: single
-                    link: meta_texture
+                      link: meta_texture
                     - title: multiple
-                    type: list
-                    vals:
+                      type: list
+                      vals:
                         link: meta_texture
     meta_power_type:
         enum:
