@@ -8851,12 +8851,12 @@ links:
                 desc: Textures to draw when sprite isn't in any loaded resource pack. The first one that exists is used.
                 unspec: true
                 or:
-                    - title: single
-                      link: meta_texture
-                    - title: multiple
-                      type: list
-                      vals:
-                        link: meta_texture
+                  - title: single
+                    link: meta_texture
+                  - title: multiple
+                    type: list
+                    vals:
+                    link: meta_texture
     meta_power_type:
         enum:
           - $Regular Types
