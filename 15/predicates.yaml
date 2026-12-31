@@ -244,7 +244,7 @@ links:
                                     desc: The statistic base. Possible values in vanilla are custom, crafted, used, broken, mined, killed, picked_up, dropped and killed_by.
                                     helper:
                                         title: Statistic Type
-                                        id: enums
+                                        id: meta
                                         list: statistic
                                     link: identifier
                                 stat:
@@ -307,7 +307,7 @@ links:
                 link: identifier
                 helper:
                     title: Potion
-                    id: enums
+                    id: meta
                     list: potions
             enchantments:
                 desc: List of enchantments
@@ -641,7 +641,7 @@ links:
                                 link: identifier
                                 helper:
                                     title: Block State
-                                    id: enums
+                                    id: meta
                                     list: block_state
                     string-damage_source_properties:
                         predicate:
@@ -711,7 +711,7 @@ links:
                             link: identifier
                             helper:
                                 title: Enchantment
-                                id: enums
+                                id: meta
                                 list: enchantment
                         chances:
                             desc: List of probabilities for enchantment level, indexed from 0.

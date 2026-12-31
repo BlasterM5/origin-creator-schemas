@@ -2,33 +2,37 @@ type: object
 props:
     name:
         href: https://0vergrown.github.io/Handbook/docs/datapack/origins/overview/
-        desc: The origin’s display name.
+        desc: |
+            The origin's display name. Without it, the translation key origin.<namespace>.<path>.name is used. It can contain ${} text, filled in for the player looking at it.
         type: string
     name_scroll_speed:
-        desc: Speed a long name marquees at.
-        type: integer
+        desc: How fast a long name scrolls across its box.
+        type: number
+        default: 1.0
     description:
-        desc: The lore shown when selecting.
+        desc: The lore shown in the selection screen. Without it, the translation key origin.<namespace>.<path>.description is used. It can contain ${} text like name.
         type: string
         ext: true
     tags:
-        desc: Free-form labels on this origin. origins:origin_tag tests them, so a condition can name a group of origins instead of listing ids.
+        desc: Free-form labels on the origin. origins:origin_tag tests them, so a condition can name a group of origins instead of listing IDs.
         or:
           - title: single
+            alises: [simple,string]
             type: string
           - title: multiple
+            aliases: [list]
             type: list
             vals:
                 type: string
     powers:
-        desc: The powers this origin grants.
+        desc: The Apoli powers this origin grants.
         type: list
         large: true
         vals:
             id: powers
             link: meta_power_id
     icon:
-        desc: Shown in the selection screen. An item or a texture.
+        desc: The item or texture shown in the selection screen.
         id: powers
         link: item_stack
         gap: true
@@ -40,41 +44,81 @@ props:
             type: object
             props:
                 condition:
-                    desc: ID of an advancement which should trigger this upgrade.
+                    desc: Tested against the holder. When it passes, the upgrade happens.
                     id: powers
-                    link: advancement
+                    link: entity_condition
                     required: true
                 origin:
-                    desc: ID of an origin the origin with this upgrade should upgrade to.
+                    desc: The origin to change into.
                     id: powers
                     link: meta_origin_id
                     required: true
                 announcement:
-                    desc: A text which will show up in the local chat of the player in a pretty color. If none is specified, there won't be a message.
+                    desc: A message sent to the player when the upgrade happens. Without it, nothing is said.
                     id: powers
                     link: text_component
     unchoosable:
-        desc: Exists but can’t be picked (e.g. an admin origin).
+        desc: The origin exists but can't be picked, as with an admin origin.
         type: boolean
     hidden:
-        desc: Hides this origin from the origin selection screen.
+        desc: Keeps the origin's layer off the View Origin screen for a player who has it, and the origin off their grave inscription. Other origins in the same layer show as usual (see Hiding an origin from the view screen).
         type: boolean
     order:
-        desc: Sort position in the screen.
+        desc: The sort position in the screen. Origins are sorted by impact first, lowest first, then by order, and an origin without an order goes after those that have one.
         type: integer
     impact:
-        desc: The “impact” dots — how strong the origin is.
+        desc: The impact dots that show how strong the origin is. origins:impact reads it back.
         enum: [0,1,2,3]
         default: 0
     loading_priority:
-        desc: Higher wins when packs define the same id.
+        desc: When several packs define the same ID, the highest value wins.
         type: integer
+        default: 0
     max_players:
         desc: How many players may hold this origin at once — see Capping an origin.
         href: https://0vergrown.github.io/Handbook/docs/datapack/origins/overview/#capping-an-origin
         type: integer
         min: -1
+        default: -1
+    custom_gui:
+        desc: The textures the choose and view screens use while this origin is shown (see Custom GUIs). It wins over the layer's custom_gui.
+        or:
+          - title: theme
+            aliases: [string]
+            link: identifier
+          - title: custom
+            aliases: [object]
+            link: custom_gui_element
 links:
+    custom_gui_element:
+        type: object
+        props:
+            background:
+                desc: A theme folder, which supplies every piece it has, or with .png at the end, a background image on its own.
+                id: powers
+                link: meta_texture
+            border:
+                desc: The border drawn over the window, 176 by 182 pixels.
+                id: powers
+                link: meta_texture
+            name_plate:
+                desc: The plate behind the origin's icon and name, 150 by 26 pixels.
+                aliases: [nameplate]
+                id: powers
+                link: meta_texture
+            scroll_bar:
+                desc: The scroll bar handle, 6 by 27 pixels. Without .png, it also names a folder that holds slot.png (the 8 by 134 track) and pressed.png (the handle while it is dragged).
+                aliases: [scrollbar]
+                id: powers
+                link: meta_texture
+            impact:
+                desc: With .png, one 28 by 8 image drawn instead of the impact dots at every level. Without it, a folder with none.png, low.png, medium.png and high.png.
+                id: powers
+                link: meta_texture
+            impact_name:
+                desc: The text after "Impact:" in the tooltip over the impact dots, in place of the level's name.
+                id: powers
+                link: text_component
     identifier:
         type: string
         allow: '*a-z0-9_#\/:.-'
